@@ -16,15 +16,17 @@ services:
   # フロントエンド開発用（Vite）
   frontend:
     image: node:20
-    user: "node" # WSLの一般ユーザーID（通常1000）を指定
-    volumes:
-      - ./frontend:/app
-    working_dir: /app
+    build:
+        context: ./frontend
+        dockerfile: Dockerfile
     ports:
       - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - CHOKIDAR_USEPOLLING=true
     tty: true
-    stdin_open: true
-
   db:
     image: mysql:8.0
     command: --default-authentication-plugin=mysql_native_password
